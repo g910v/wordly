@@ -3,6 +3,7 @@ import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '../features/auth/LoginPage'
 import { SettingsPage } from '../features/auth/SettingsPage'
 import { useSession } from '../features/auth/session'
+import { DictionaryPage } from '../features/words/DictionaryPage'
 import { AppLayout, FocusLayout } from './layout/AppLayout'
 import { StatusPanel } from './layout/StatusPanel'
 import { paths } from './paths'
@@ -20,7 +21,7 @@ function AuthRoute({ requiresSession }: { requiresSession: boolean }) {
 
   if (requiresSession && !session) return <Navigate to={paths.login} replace />
   if (!requiresSession && session) return <Navigate to={paths.training} replace />
-  return <Outlet />
+  return <Outlet key={session?.user.id} />
 }
 
 export function AppRoutes() {
@@ -33,7 +34,7 @@ export function AppRoutes() {
       <Route element={<AuthRoute requiresSession />}>
         <Route element={<AppLayout />}>
           <Route path={paths.training} element={<Title order={1}>Тренировка</Title>} />
-          <Route path={paths.dictionary} element={<Title order={1}>Словарь</Title>} />
+          <Route path={paths.dictionary} element={<DictionaryPage />} />
           <Route path={paths.settings} element={<SettingsPage />} />
         </Route>
         <Route element={<FocusLayout />}>

@@ -30,6 +30,16 @@ export async function listWords({ page = 1, pageSize = 25, search, signal }: Lis
   return { words: data, total: count ?? 0 }
 }
 
+export async function countWords(signal: AbortSignal) {
+  const { count } = await getSupabase()
+    .from('words')
+    .select('id', { count: 'exact', head: true })
+    .abortSignal(signal)
+    .throwOnError()
+
+  return count ?? 0
+}
+
 export async function createWord(word: WordInput) {
   const { data } = await getSupabase().from('words').insert(word).select().single().throwOnError()
   return data

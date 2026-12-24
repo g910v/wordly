@@ -74,6 +74,9 @@
   display: none;
 }
 
+.desktopAdd { margin-top: auto; }
+.mobileAdd { display: none; }
+
 .content, .focusContent {
   width: 100%;
   max-width: calc(var(--wordly-content-width) + 2 * var(--wordly-space-8));
@@ -163,7 +166,15 @@
     border-top: 1px solid var(--wordly-border);
   }
 
-  .desktopBrand, .desktopSettings { display: none; }
+  .desktopBrand, .desktopSettings, .desktopAdd { display: none; }
+
+  .mobileAdd {
+    display: flex;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+  }
 
   .navLink {
     flex: 1;
