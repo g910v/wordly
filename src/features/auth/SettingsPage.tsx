@@ -26,7 +26,7 @@ export function SettingsPage() {
   return (
     <Stack gap="lg">
       <Title order={1}>Настройки</Title>
-      <Paper component="section" radius="lg" p="lg" withBorder aria-labelledby="account-heading">
+      <Paper component="section" bg="var(--wordly-surface)" radius="lg" p="lg" withBorder aria-labelledby="account-heading">
         <Stack align="flex-start" gap="md">
           <div>
             <Title id="account-heading" order={2}>Аккаунт</Title>

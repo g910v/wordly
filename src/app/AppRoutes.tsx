@@ -1,8 +1,12 @@
-import { Anchor, Loader, Title } from '@mantine/core'
+import { Anchor, Loader } from '@mantine/core'
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '../features/auth/LoginPage'
 import { SettingsPage } from '../features/auth/SettingsPage'
 import { useSession } from '../features/auth/session'
+import { TrainingProvider } from '../features/training/TrainingProvider'
+import { TrainingResultPage } from '../features/training/TrainingResultPage'
+import { TrainingSessionPage } from '../features/training/TrainingSessionPage'
+import { TrainingSetupPage } from '../features/training/TrainingSetupPage'
 import { DictionaryPage } from '../features/words/DictionaryPage'
 import { AppLayout, FocusLayout } from './layout/AppLayout'
 import { StatusPanel } from './layout/StatusPanel'
@@ -32,14 +36,16 @@ export function AppRoutes() {
         <Route path={paths.login} element={<LoginPage />} />
       </Route>
       <Route element={<AuthRoute requiresSession />}>
-        <Route element={<AppLayout />}>
-          <Route path={paths.training} element={<Title order={1}>Тренировка</Title>} />
-          <Route path={paths.dictionary} element={<DictionaryPage />} />
-          <Route path={paths.settings} element={<SettingsPage />} />
-        </Route>
-        <Route element={<FocusLayout />}>
-          <Route path={paths.trainingSession} element={<Title order={1}>Карточки</Title>} />
-          <Route path={paths.trainingResult} element={<Title order={1}>Результат тренировки</Title>} />
+        <Route element={<TrainingProvider />}>
+          <Route element={<AppLayout />}>
+            <Route path={paths.training} element={<TrainingSetupPage />} />
+            <Route path={paths.dictionary} element={<DictionaryPage />} />
+            <Route path={paths.settings} element={<SettingsPage />} />
+          </Route>
+          <Route element={<FocusLayout />}>
+            <Route path={paths.trainingSession} element={<TrainingSessionPage />} />
+            <Route path={paths.trainingResult} element={<TrainingResultPage />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={

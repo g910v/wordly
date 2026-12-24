@@ -1,7 +1,7 @@
 import { Alert, Button, Drawer, Modal, Stack, Text, TextInput } from '@mantine/core'
-import { useMediaQuery } from '@mantine/hooks'
+import { useMediaQuery, useReducedMotion } from '@mantine/hooks'
 import { CircleAlert, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Word } from '../../shared/supabase/database.types'
 import { createWord, deleteWord, updateWord } from './api'
@@ -16,12 +16,22 @@ type Props = {
 
 export function WordEditorDialog({ opened, word, onClose, onChanged }: Props) {
   const isMobile = useMediaQuery('(max-width: 47.99em)', undefined, { getInitialValueInEffect: false })
+  const reducedMotion = useReducedMotion()
+  const [drawerReady, setDrawerReady] = useState(false)
   const [english, setEnglish] = useState(word?.english ?? '')
   const [russian, setRussian] = useState(word?.russian ?? '')
   const [showValidation, setShowValidation] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()
+
+  useEffect(() => {
+    if (!isMobile) return
+
+    // Let the portal mount with the drawer closed before starting the transition.
+    const frame = requestAnimationFrame(() => setDrawerReady(true))
+    return () => cancelAnimationFrame(frame)
+  }, [isMobile])
 
   const draft = { english: english.trim(), russian: russian.trim() }
 
@@ -150,7 +160,15 @@ export function WordEditorDialog({ opened, word, onClose, onChanged }: Props) {
   )
 
   return isMobile ? (
-    <Drawer {...dialogProps} position="bottom" size="auto" classNames={{ content: classes.drawer, body: classes.drawerBody, title: classes.dialogTitle }}>
+    <Drawer
+      {...dialogProps}
+      opened={opened && drawerReady}
+      position="bottom"
+      size="50dvh"
+      overlayProps={{ backgroundOpacity: 0.17 }}
+      transitionProps={{ duration: reducedMotion ? 0 : 420, timingFunction: 'cubic-bezier(0.35, 0, 0.2, 1)' }}
+      classNames={{ content: classes.drawer, body: classes.drawerBody, title: classes.dialogTitle }}
+    >
       {body}
     </Drawer>
   ) : (

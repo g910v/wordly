@@ -7,7 +7,7 @@ export function Brand() {
       <span className={classes.brandIcon}>
         <Layers size={20} strokeWidth={1.8} aria-hidden="true" />
       </span>
-      wordly.
+      Wordly
     </span>
   )
 }

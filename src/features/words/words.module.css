@@ -9,15 +9,18 @@
   min-width: 0;
 }
 
-.wordList { overflow: hidden; }
+.wordList {
+  overflow: hidden;
+  background-color: var(--wordly-surface);
+}
 
 .table {
   table-layout: fixed;
 }
 
 .tableHead {
-  background: var(--wordly-surface-selected);
-  color: var(--wordly-text-secondary);
+  background-color: var(--wordly-table-header-bg);
+  color: var(--wordly-text-muted);
   font-size: var(--wordly-font-caption);
 }
 

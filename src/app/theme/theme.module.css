@@ -6,3 +6,7 @@
   min-height: var(--wordly-touch-target);
   font-size: 1rem;
 }
+
+.inputWrapper :where(input, textarea):focus-visible {
+  outline: none;
+}
