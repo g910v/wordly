@@ -119,6 +119,7 @@
 .statusPanel {
   width: 100%;
   max-width: 27.5rem;
+  background-color: var(--wordly-surface);
   box-shadow: var(--wordly-shadow-panel);
   overflow-wrap: anywhere;
 }

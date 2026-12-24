@@ -1,6 +1,7 @@
 import { Anchor, Loader } from '@mantine/core'
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '../features/auth/LoginPage'
+import { RegisterPage } from '../features/auth/RegisterPage'
 import { SettingsPage } from '../features/auth/SettingsPage'
 import { useSession } from '../features/auth/session'
 import { TrainingProvider } from '../features/training/TrainingProvider'
@@ -34,6 +35,7 @@ export function AppRoutes() {
       <Route index element={<Navigate to={paths.training} replace />} />
       <Route element={<AuthRoute requiresSession={false} />}>
         <Route path={paths.login} element={<LoginPage />} />
+        <Route path={paths.register} element={<RegisterPage />} />
       </Route>
       <Route element={<AuthRoute requiresSession />}>
         <Route element={<TrainingProvider />}>

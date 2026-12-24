@@ -4,6 +4,7 @@ import '@fontsource-variable/inter'
 import '@mantine/core/styles.layer.css'
 import './app/theme/tokens.css'
 import './app/theme/globals.css'
+import { startPwaUpdates } from './app/pwa'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
@@ -11,3 +12,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+startPwaUpdates()

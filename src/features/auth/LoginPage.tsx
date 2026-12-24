@@ -1,9 +1,12 @@
-import { Alert, Button, PasswordInput, Stack, TextInput } from '@mantine/core'
+import { Alert, Anchor, Button, Stack, Text } from '@mantine/core'
 import { isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { CircleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { StatusPanel } from '../../app/layout/StatusPanel'
+import { paths } from '../../app/paths'
+import { AuthEmailInput, AuthPasswordInput } from './AuthFields'
 import { signIn } from './session'
 import classes from './auth.module.css'
 
@@ -22,7 +25,6 @@ function getLoginError(error: unknown) {
 }
 
 export function LoginPage() {
-  const [passwordVisible, setPasswordVisible] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string>()
 
@@ -46,35 +48,11 @@ export function LoginPage() {
   }
 
   return (
-    <StatusPanel title="Вход в Wordly">
+    <StatusPanel title="Авторизация">
       <form aria-busy={submitting} onSubmit={handleSubmit} onChange={() => setError(undefined)}>
         <Stack gap="md">
-          <TextInput
-            label="Email"
-            name="email"
-            type="email"
-            autoComplete="username"
-            autoCapitalize="none"
-            spellCheck={false}
-            size="md"
-            required
-            withAsterisk={false}
-            readOnly={submitting}
-          />
-          <PasswordInput
-            label="Пароль"
-            name="password"
-            autoComplete="current-password"
-            size="md"
-            required
-            withAsterisk={false}
-            readOnly={submitting}
-            visible={passwordVisible}
-            onVisibilityChange={setPasswordVisible}
-            visibilityToggleFocusable
-            visibilityToggleButtonProps={{ 'aria-label': passwordVisible ? 'Скрыть пароль' : 'Показать пароль' }}
-            classNames={{ innerInput: classes.passwordInput }}
-          />
+          <AuthEmailInput readOnly={submitting} />
+          <AuthPasswordInput autoComplete="current-password" readOnly={submitting} />
           {error && (
             <Alert
               className={classes.error}
@@ -87,6 +65,9 @@ export function LoginPage() {
           <Button type="submit" size="md" loading={submitting}>
             {submitting ? 'Входим…' : 'Войти'}
           </Button>
+          <Text size="sm" ta="center">
+            Ещё нет аккаунта? <Anchor component={Link} to={paths.register} fw={600}>Зарегистрироваться</Anchor>
+          </Text>
         </Stack>
       </form>
     </StatusPanel>
