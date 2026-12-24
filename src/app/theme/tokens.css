@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --wordly-primary: #715c88;
+  --wordly-primary-hover: #5d4973;
+  --wordly-primary-soft: #e7dfef;
+  --wordly-bg: #f2eff5;
+  --wordly-surface: #fff;
+  --wordly-surface-selected: #f8f5fc;
+  --wordly-border: #dcd5e5;
+  --wordly-border-subtle: #eeeaf1;
+  --wordly-text: #42364f;
+  --wordly-text-secondary: #62586d;
+  --wordly-text-muted: #716879;
+  --wordly-disabled: #a49ab0;
+  --wordly-on-primary: #fff;
+  --wordly-success: #367359;
+  --wordly-success-bg: #e6f3eb;
+  --wordly-error: #a54d61;
+  --wordly-error-bg: #fae8ec;
+  --wordly-progress-track: #e4ddeb;
+
+  --wordly-font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wordly-font-body: 0.9375rem;
+  --wordly-font-caption: 0.8125rem;
+  --wordly-font-title: clamp(1.625rem, 1.5rem + 0.35vw, 1.875rem);
+  --wordly-font-card: clamp(2.25rem, 1.75rem + 2vw, 2.9375rem);
+
+  --wordly-space-1: 0.25rem;
+  --wordly-space-2: 0.5rem;
+  --wordly-space-3: 0.75rem;
+  --wordly-space-4: 1rem;
+  --wordly-space-5: 1.25rem;
+  --wordly-space-6: 1.5rem;
+  --wordly-space-8: 2rem;
+  --wordly-touch-target: 2.75rem;
+  --wordly-radius-control: 0.75rem;
+  --wordly-radius-panel: 1.125rem;
+  --wordly-radius-dialog: 1.5rem;
+  --wordly-radius-pill: 999px;
+  --wordly-shadow-panel: 0 9px 24px rgb(66 54 79 / 4%);
+  --wordly-transition: 150ms ease;
+
+  --wordly-sidebar-width: 13.25rem;
+  --wordly-content-width: 46.25rem;
+  --wordly-training-width: 36.25rem;
+}
