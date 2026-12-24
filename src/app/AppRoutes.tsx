@@ -1,5 +1,7 @@
 import { Anchor, Loader, Title } from '@mantine/core'
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { LoginPage } from '../features/auth/LoginPage'
+import { SettingsPage } from '../features/auth/SettingsPage'
 import { useSession } from '../features/auth/session'
 import { AppLayout, FocusLayout } from './layout/AppLayout'
 import { StatusPanel } from './layout/StatusPanel'
@@ -26,13 +28,13 @@ export function AppRoutes() {
     <Routes>
       <Route index element={<Navigate to={paths.training} replace />} />
       <Route element={<AuthRoute requiresSession={false} />}>
-        <Route path={paths.login} element={<StatusPanel title="Вход в Wordly" />} />
+        <Route path={paths.login} element={<LoginPage />} />
       </Route>
       <Route element={<AuthRoute requiresSession />}>
         <Route element={<AppLayout />}>
           <Route path={paths.training} element={<Title order={1}>Тренировка</Title>} />
           <Route path={paths.dictionary} element={<Title order={1}>Словарь</Title>} />
-          <Route path={paths.settings} element={<Title order={1}>Настройки</Title>} />
+          <Route path={paths.settings} element={<SettingsPage />} />
         </Route>
         <Route element={<FocusLayout />}>
           <Route path={paths.trainingSession} element={<Title order={1}>Карточки</Title>} />

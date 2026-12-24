@@ -1,0 +1,11 @@
+.error {
+  --alert-bg: var(--wordly-error-bg);
+}
+
+.errorText {
+  color: var(--wordly-error);
+}
+
+.passwordInput {
+  font-size: 1rem;
+}
