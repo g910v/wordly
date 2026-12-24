@@ -139,9 +139,9 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--wordly-space-2);
-    padding: var(--wordly-space-2) max(var(--wordly-space-4), env(safe-area-inset-right)) 0
+    padding: calc(var(--wordly-space-2) + env(safe-area-inset-top))
+      calc(var(--wordly-space-2) + env(safe-area-inset-right)) 0
       max(var(--wordly-space-4), env(safe-area-inset-left));
-    padding-top: calc(var(--wordly-space-2) + env(safe-area-inset-top));
   }
 
   .header .brand { font-size: 1.3125rem; }
