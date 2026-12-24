@@ -2,14 +2,14 @@ import { ActionIcon, Button, createTheme, Input, Paper } from '@mantine/core'
 import type { CSSVariablesResolver, MantineColorsTuple } from '@mantine/core'
 import classes from './theme.module.css'
 
-const dustyLilac: MantineColorsTuple = [
-  '#f8f5fc', '#f2eff5', '#e7dfef', '#dcd5e5', '#b8abc8',
-  '#89749f', '#715c88', '#5d4973', '#4b395e', '#392d49',
+const electricIndigo: MantineColorsTuple = [
+  '#f4f4ff', '#ebebff', '#e1e2ff', '#d8d9f3', '#adadf2',
+  '#7b78e8', '#5854d8', '#4844bc', '#393699', '#2d2b78',
 ]
 
 export const theme = createTheme({
-  colors: { dustyLilac },
-  primaryColor: 'dustyLilac',
+  colors: { electricIndigo },
+  primaryColor: 'electricIndigo',
   primaryShade: 6,
   fontFamily: 'var(--wordly-font)',
   headings: {

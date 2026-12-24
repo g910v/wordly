@@ -1,24 +1,24 @@
 :root {
   color-scheme: light;
-  --wordly-primary: #715c88;
-  --wordly-primary-hover: #5d4973;
-  --wordly-primary-soft: #e7dfef;
-  --wordly-bg: #f2eff5;
-  --wordly-surface: #fff;
-  --wordly-surface-selected: #f8f5fc;
-  --wordly-table-header-bg: #f8f6fa;
-  --wordly-border: #dcd5e5;
-  --wordly-border-subtle: #eeeaf1;
-  --wordly-text: #42364f;
-  --wordly-text-secondary: #62586d;
-  --wordly-text-muted: #716879;
-  --wordly-disabled: #a49ab0;
-  --wordly-on-primary: #fff;
+  --wordly-primary: #5854d8;
+  --wordly-primary-hover: #4844bc;
+  --wordly-primary-soft: #e1e2ff;
+  --wordly-bg: #f4f4ff;
+  --wordly-surface: #ffffff;
+  --wordly-surface-selected: #ebebff;
+  --wordly-table-header-bg: var(--wordly-bg);
+  --wordly-border: #d8d9f3;
+  --wordly-border-subtle: #eaeaf6;
+  --wordly-text: #282746;
+  --wordly-text-secondary: #626079;
+  --wordly-text-muted: #716f88;
+  --wordly-disabled: #a6a5bc;
+  --wordly-on-primary: #ffffff;
   --wordly-success: #367359;
   --wordly-success-bg: #e6f3eb;
   --wordly-error: #a54d61;
   --wordly-error-bg: #fae8ec;
-  --wordly-progress-track: #e4ddeb;
+  --wordly-progress-track: #e1e2ff;
 
   --wordly-font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --wordly-font-body: 0.9375rem;
@@ -38,7 +38,7 @@
   --wordly-radius-panel: 1.125rem;
   --wordly-radius-dialog: 1.5rem;
   --wordly-radius-pill: 999px;
-  --wordly-shadow-panel: 0 9px 24px rgb(66 54 79 / 4%);
+  --wordly-shadow-panel: 0 9px 24px color-mix(in srgb, var(--wordly-text) 4%, transparent);
   --wordly-transition: 150ms ease;
 
   --wordly-sidebar-width: 13.25rem;

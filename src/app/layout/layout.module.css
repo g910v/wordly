@@ -155,16 +155,21 @@
   }
 
   .navigation {
+    --nav-bottom-gap: calc(var(--wordly-space-3) + env(safe-area-inset-bottom));
+
     grid-row: 3;
-    bottom: 0;
+    top: auto;
+    bottom: var(--nav-bottom-gap);
     z-index: 1;
     flex-direction: row;
     min-height: 0;
-    padding: var(--wordly-space-2) max(var(--wordly-space-2), env(safe-area-inset-right))
-      calc(var(--wordly-space-2) + env(safe-area-inset-bottom))
-      max(var(--wordly-space-2), env(safe-area-inset-left));
-    border: 0;
-    border-top: 1px solid var(--wordly-border);
+    margin-inline: calc(var(--wordly-space-3) + env(safe-area-inset-left))
+      calc(var(--wordly-space-3) + env(safe-area-inset-right));
+    margin-block-end: var(--nav-bottom-gap);
+    padding: var(--wordly-space-2);
+    border: 1px solid var(--wordly-border-subtle);
+    border-radius: var(--wordly-radius-panel);
+    box-shadow: var(--wordly-shadow-panel);
   }
 
   .desktopBrand, .desktopSettings, .desktopAdd { display: none; }
@@ -182,7 +187,12 @@
     flex-direction: column;
     justify-content: center;
     gap: var(--wordly-space-1);
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: var(--wordly-space-1) var(--wordly-space-2);
     font-size: 0.75rem;
+    line-height: 1.35;
+    text-align: center;
   }
 
   .content, .focusContent {
